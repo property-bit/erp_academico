@@ -344,7 +344,7 @@ def calendario(request, token):
     ev = db.eventos.find_one({"_id": venta["evento_id"]})
     utc = lambda d: (d - (d.utcoffset() or timedelta(0))).strftime("%Y%m%dT%H%M%SZ") if d.tzinfo else d.strftime("%Y%m%dT%H%M%S")
     inicio, fin = ev["fecha"], ev["fecha"] + timedelta(hours=3)
-    limpio = lambda t: str(t).replace(",", "\\,").replace(";", "\;").replace("\n", " ")
+    limpio = lambda t: str(t).replace(",", "\\,").replace(";", "\\;").replace("\n", " ")
     asientos_txt = ", ".join(f"{l['nombre']}: {', '.join(l.get('asientos_txt') or [])}" for l in venta["items"])
     ics = "\r\n".join([
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TicketDrams//Entradas//ES", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
