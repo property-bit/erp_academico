@@ -28,7 +28,10 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
 
 # --- MongoDB -----------------------------------------------------------------
-MONGO_URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017")
+# Sin .env la app arranca sola en MODO DEMOSTRACIÓN: base en memoria con datos de ejemplo.
+# Para usar un MongoDB real (local o Atlas), define MONGO_URI en el archivo .env.
+MONGO_URI = os.environ.get("MONGO_URI", "mongomock://")
+AUTO_SEED = os.environ.get("AUTO_SEED", "1") == "1"
 MONGO_DB_NAME = os.environ.get("MONGO_DB_NAME", "ticketdrams")
 
 INSTALLED_APPS = [
