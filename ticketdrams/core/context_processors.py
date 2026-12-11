@@ -63,5 +63,7 @@ def erp(request):
         "producto": "TicketDrams",
         "reglas": settings.REGLAS,
         "pago_transferencia": settings.PAGO_TRANSFERENCIA,
-        "db_motor": "Modo prueba (memoria)" if settings.MONGO_URI.startswith("mongomock") else "MongoDB conectado",
+        "db_motor": ("Modo demostración (memoria)" if settings.MONGO_URI.startswith("mongomock")
+                     else "MongoDB Atlas conectado" if "mongodb.net" in settings.MONGO_URI
+                     else "MongoDB conectado"),
     }

@@ -21,10 +21,10 @@ ERP web construido con **Django 5.2** y **MongoDB** para **TicketDrams S.A.**, u
 |---|---|
 | **Análisis del SI y del ERP (20)** | [§1 Alcance](#1-alcance-del-erp): problema, usuarios y necesidades de información; por qué es un ERP. [§2 Análisis](#2-análisis-del-sistema-de-información): seguimiento de un dato TPS → MIS → DSS, efecto comprobado y medición del impacto |
 | **BPMN y modelo de datos (15)** | [§4 BPMN](#4-modelo-bpmn): responsables, decisiones y rutas de excepción. [§5 Modelo de datos](#5-modelo-de-datos-mongodb): colecciones, identificadores y relaciones |
-| **Módulos integrados en Django (20)** | [§1 Módulos](#módulos-que-se-entregan-funcionando) con sus operaciones; [§8 Reglas](#8-reglas-del-negocio); libro de transacciones en [core/ledger.py](core/ledger.py) |
-| **MIS (10)** | [§3 MIS](#mis--panel-gerencial-panel): 2 indicadores con fórmula, período y pregunta. Código: [gerencia/mis.py](gerencia/mis.py) |
-| **DSS (10)** | [§3 DSS](#dss--estrategia-de-precios-panelprecios): decisión, restricciones, 6 alternativas y recomendación al variar un supuesto. Código: [gerencia/dss.py](gerencia/dss.py) |
-| **Persistencia (10)** | Todo en **MongoDB** desde Django con PyMongo: [core/db.py](core/db.py) y [captura de MongoDB Compass](#persistencia-en-mongodb-evidencia) |
+| **Módulos integrados en Django (20)** | [§1 Módulos](#módulos-que-se-entregan-funcionando) con sus operaciones; [§8 Reglas](#8-reglas-del-negocio); libro de transacciones en [core/ledger.py](ticketdrams/core/ledger.py) |
+| **MIS (10)** | [§3 MIS](#mis--panel-gerencial-panel): 2 indicadores con fórmula, período y pregunta. Código: [gerencia/mis.py](ticketdrams/gerencia/mis.py) |
+| **DSS (10)** | [§3 DSS](#dss--estrategia-de-precios-panelprecios): decisión, restricciones, 6 alternativas y recomendación al variar un supuesto. Código: [gerencia/dss.py](ticketdrams/gerencia/dss.py) |
+| **Persistencia (10)** | Todo en **MongoDB** desde Django con PyMongo: [core/db.py](ticketdrams/core/db.py) y [captura de MongoDB Compass](#persistencia-en-mongodb-evidencia) |
 | **Gestión del equipo (5)** | [§9 Registro del equipo](#9-registro-del-equipo), [commits](../../commits/main) y [Pull Requests revisados](../../pulls?q=is%3Apr) |
 | **Diseño e interfaz (5)** | [§11 Capturas](#11-capturas): navegación por rol, pantallas consistentes y mensajes de confirmación o error |
 | **Ejecución: caso válido y excepción** | [§6 Instalación](#6-instalación-y-ejecución) y [§7 Casos de prueba](#7-datos-de-prueba-caso-válido-y-excepciones), con el resultado esperado |
@@ -199,14 +199,14 @@ Base `ticketdrams`, con 12 colecciones (incluye `bloqueos`: asientos apartados 1
 
 ![Modelo de datos](docs/modelo_datos.png)
 
-El diagrama se genera con `python docs/generar_modelo_datos.py`. Índices únicos: `ensure_indexes()` en [core/db.py](core/db.py).
+El diagrama se genera con `python docs/generar_modelo_datos.py`. Índices únicos: `ensure_indexes()` en [core/db.py](ticketdrams/core/db.py).
 
 ### Persistencia en MongoDB (evidencia)
 
-- Django guarda y consulta **todo** en MongoDB con PyMongo ([core/db.py](core/db.py)). El proyecto no usa la base relacional de Django (`DATABASES = {}`).
+- Django guarda y consulta **todo** en MongoDB con PyMongo ([core/db.py](ticketdrams/core/db.py)). El proyecto no usa la base relacional de Django (`DATABASES = {}`).
 - Las imágenes de los afiches y los comprobantes también se guardan en MongoDB (colección `imagenes`, tipo `Binary`).
 - En el ERP, la barra superior del administrador indica que está conectado a **MongoDB**.
-- Para verlo: abre **MongoDB Compass**, conéctate a `mongodb://localhost:27017` y abre la base `ticketdrams`.
+- Para verlo: en **MongoDB Atlas → Data Explorer** (opción A) o en **MongoDB Compass** con `mongodb://localhost:27017` (opción B), abre la base `ticketdrams`.
 
 ![Base ticketdrams en MongoDB Compass](docs/capturas/15_mongodb_compass.png)
 
@@ -216,17 +216,37 @@ El diagrama se genera con `python docs/generar_modelo_datos.py`. Índices único
 
 ## 6. Instalación y ejecución
 
-Requisitos: **Python 3.12 o superior** y **MongoDB Community Server** corriendo en `localhost:27017` (Compass es opcional, para ver los datos).
+Requisito: **Python 3.10 o superior** (recomendado 3.12). El código está en la carpeta [`ticketdrams/`](ticketdrams/).
+
+### Opción A · Con MongoDB Atlas (recomendada para la revisión)
+
+Junto con el enlace de este repositorio entregamos al docente, por el aula virtual, un archivo **`.env`** con la conexión a nuestra base **MongoDB Atlas**, que ya tiene cargados los datos de prueba. No se sube a GitHub porque contiene la contraseña.
+
+1. Descarga el repositorio (**Code → Download ZIP**) y descomprímelo.
+2. Copia el archivo `.env` entregado dentro de la carpeta `ticketdrams`, junto a `manage.py`.
+3. Haz **doble clic en `ticketdrams/instalar.bat`**. La primera vez crea el entorno, instala las dependencias y abre http://127.0.0.1:8000.
+
+La barra superior del administrador muestra la base conectada. Cada venta, reembolso o cambio de precio que se haga queda guardado en Atlas y se puede ver en el Data Explorer.
+
+### Opción B · Con MongoDB local
+
+Con **MongoDB Community Server** corriendo en `localhost:27017`:
 
 ```powershell
-git clone https://github.com/USUARIO/ticketdrams.git
-cd ticketdrams
+cd erp_academico\ticketdrams
 py -m venv .venv
 .\.venv\Scripts\activate
 pip install -r requirements.txt
+"MONGO_URI=mongodb://localhost:27017" | Out-File -Encoding ascii .env
 python manage.py seed          # carga los datos de prueba en MongoDB (1 a 2 minutos)
 python manage.py runserver
 ```
+
+### Opción C · Sin base de datos instalada (modo demostración)
+
+Si no hay archivo `.env`, la aplicación **abre igual**: usa una base MongoDB simulada en memoria (mongomock) con los mismos datos de prueba, que se cargan solos al arrancar (1 a 2 minutos la primera vez). Sirve para revisar los flujos, pero **los datos se borran al apagar el servidor**: la persistencia real se demuestra con las opciones A o B.
+
+Basta con hacer doble clic en `ticketdrams/instalar.bat` sin copiar ningún `.env`.
 
 | Quién | Dónde | Usuario | Contraseña |
 |---|---|---|---|
@@ -237,7 +257,7 @@ python manage.py runserver
 
 El seed crea 19 eventos con sus afiches, 8 organizadores, unos 240 clientes, unas 1 900 ventas con sus tickets y transacciones, solicitudes de soporte y transferencias por verificar.
 
-**Configuración opcional (`.env`, ver [.env.example](.env.example)):**
+**Configuración opcional (`.env`, ver [.env.example](ticketdrams/.env.example)):**
 
 - `MONGO_URI`: por ejemplo, MongoDB Atlas.
 - `EMAIL_HOST_USER` y `EMAIL_HOST_PASSWORD`: una contraseña de aplicación de Gmail, para enviar correos reales. Sin ellas, los correos se muestran en la terminal y en *Auditoría → Correos enviados*.
@@ -274,7 +294,7 @@ Tarjetas de prueba (no son reales): vencimiento `09/29` y CVV `123`.
 
 ## 8. Reglas del negocio
 
-Están configuradas en `REGLAS` de [config/settings.py](config/settings.py):
+Están configuradas en `REGLAS` de [config/settings.py](ticketdrams/config/settings.py):
 
 | Regla | Valor |
 |---|---|
@@ -299,8 +319,8 @@ Están configuradas en `REGLAS` de [config/settings.py](config/settings.py):
 
 | Integrante | Rol | Tareas asignadas | Aporte realizado | Evidencia en el repositorio |
 |---|---|---|---|---|
-| **Williams Quilligana** | Desarrollador | Programar los módulos en Django y MongoDB, la tienda online, los pagos, el MIS y el DSS; subir el código a GitHub | Desarrollo de los módulos (eventos, ventas y pagos, tienda con mapa de asientos, clientes, organizadores, gerencia), pruebas automáticas y despliegue local | [Commits de código](../../commits/main) · [ventas/](ventas/) · [tienda/](tienda/) · [gerencia/](gerencia/) · [eventos/](eventos/) |
-| **Said Ñacata** | Control de calidad | Probar cada caso válido y cada excepción, reportar errores y aprobar los cambios antes de integrarlos | Plan y resultados de pruebas de los casos de la sección 7; revisión y aprobación de los Pull Requests de código | [docs/pruebas.md](docs/pruebas.md) · [Pull Requests revisados](../../pulls?q=is%3Apr) |
+| **Williams Quilligana** | Desarrollador | Programar los módulos en Django y MongoDB, la tienda online, los pagos, el MIS y el DSS; subir el código a GitHub | Desarrollo de los módulos (eventos, ventas y pagos, tienda con mapa de asientos, clientes, organizadores, gerencia), pruebas automáticas y despliegue local | [Commits de código](../../commits/main) · [ventas/](ticketdrams/ventas/) · [tienda/](ticketdrams/tienda/) · [gerencia/](ticketdrams/gerencia/) · [eventos/](ticketdrams/eventos/) |
+| **Said Ñacata** | Control de calidad | Probar cada caso válido y cada excepción, reportar errores y aprobar los cambios antes de integrarlos | Plan y resultados de pruebas de los casos de la sección 7; revisión y aprobación de los Pull Requests de código | [docs/pruebas.md](ticketdrams/docs/pruebas.md) · [Pull Requests revisados](../../pulls?q=is%3Apr) |
 | **Ángel Yaguache** | Administrador del proyecto | Planificar el trabajo, coordinar al equipo, documentar el análisis y el BPMN, e integrar los cambios aprobados | Plan de trabajo y cronograma, explicación del BPMN, integración (merge) de los Pull Requests aprobados | [docs/gestion.md](docs/gestion.md) · [§4 BPMN](#4-modelo-bpmn) · [Pull Requests integrados](../../pulls?q=is%3Apr+is%3Amerged) |
 
 **Cómo revisamos e integramos el trabajo:**
