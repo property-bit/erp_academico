@@ -13,6 +13,8 @@ ERP web construido con **Django 5.2** y **MongoDB** para **TicketDrams S.A.**, u
 | Said Ñacata | Control de calidad |
 | Ángel Yaguache | Administrador del proyecto |
 
+> **▶ Cómo ejecutarlo:** descarga el repositorio (**Code → Download ZIP**), abre la carpeta `ticketdrams` y haz **doble clic en `instalar.bat`**. Se abre en http://127.0.0.1:8000 · administrador `admin` / `admin123` · cliente `cliente@ticketdrams.ec` / `cliente123`. Para usar nuestra base **MongoDB Atlas**, copia antes en esa carpeta el archivo `.env` enviado por el aula virtual. Detalles en la [§6 Instalación](#6-instalación-y-ejecución).
+
 ---
 
 ## Dónde está cada evidencia de la rúbrica
@@ -24,7 +26,7 @@ ERP web construido con **Django 5.2** y **MongoDB** para **TicketDrams S.A.**, u
 | **Módulos integrados en Django (20)** | [§1 Módulos](#módulos-que-se-entregan-funcionando) con sus operaciones; [§8 Reglas](#8-reglas-del-negocio); libro de transacciones en [core/ledger.py](ticketdrams/core/ledger.py) |
 | **MIS (10)** | [§3 MIS](#mis--panel-gerencial-panel): 2 indicadores con fórmula, período y pregunta. Código: [gerencia/mis.py](ticketdrams/gerencia/mis.py) |
 | **DSS (10)** | [§3 DSS](#dss--estrategia-de-precios-panelprecios): decisión, restricciones, 6 alternativas y recomendación al variar un supuesto. Código: [gerencia/dss.py](ticketdrams/gerencia/dss.py) |
-| **Persistencia (10)** | Todo en **MongoDB** desde Django con PyMongo: [core/db.py](ticketdrams/core/db.py) y [captura de MongoDB Compass](#persistencia-en-mongodb-evidencia) |
+| **Persistencia (10)** | Todo en **MongoDB** (MongoDB Atlas) desde Django con PyMongo: [core/db.py](ticketdrams/core/db.py) y [evidencia](#persistencia-en-mongodb-evidencia) |
 | **Gestión del equipo (5)** | [§9 Registro del equipo](#9-registro-del-equipo), [commits](../../commits/main) y [Pull Requests revisados](../../pulls?q=is%3Apr) |
 | **Diseño e interfaz (5)** | [§11 Capturas](#11-capturas): navegación por rol, pantallas consistentes y mensajes de confirmación o error |
 | **Ejecución: caso válido y excepción** | [§6 Instalación](#6-instalación-y-ejecución) y [§7 Casos de prueba](#7-datos-de-prueba-caso-válido-y-excepciones), con el resultado esperado |
@@ -216,37 +218,35 @@ El diagrama se genera con `python docs/generar_modelo_datos.py`. Índices único
 
 ## 6. Instalación y ejecución
 
-Requisito: **Python 3.10 o superior** (recomendado 3.12). El código está en la carpeta [`ticketdrams/`](ticketdrams/).
+Requisito: **Python 3.10 o superior** (recomendado 3.12). No hace falta instalar MongoDB.
 
-### Opción A · Con MongoDB Atlas (recomendada para la revisión)
+### Pasos (Windows)
 
-Junto con el enlace de este repositorio entregamos al docente, por el aula virtual, un archivo **`.env`** con la conexión a nuestra base **MongoDB Atlas**, que ya tiene cargados los datos de prueba. No se sube a GitHub porque contiene la contraseña.
+1. Descarga el repositorio: botón verde **Code → Download ZIP** y descomprímelo.
+2. **Solo para usar nuestra base MongoDB Atlas:** copia el archivo **`.env`** que enviamos al docente por el aula virtual dentro de la carpeta `ticketdrams`, junto a `manage.py`. (No está en GitHub porque contiene la contraseña.)
+3. Abre la carpeta `ticketdrams` y haz **doble clic en `instalar.bat`**. La primera vez crea el entorno, instala las dependencias y abre http://127.0.0.1:8000.
+4. Ingresa con las cuentas de la tabla de abajo.
 
-1. Descarga el repositorio (**Code → Download ZIP**) y descomprímelo.
-2. Copia el archivo `.env` entregado dentro de la carpeta `ticketdrams`, junto a `manage.py`.
-3. Haz **doble clic en `ticketdrams/instalar.bat`**. La primera vez crea el entorno, instala las dependencias y abre http://127.0.0.1:8000.
+**¿Con o sin el archivo `.env`?**
 
-La barra superior del administrador muestra la base conectada. Cada venta, reembolso o cambio de precio que se haga queda guardado en Atlas y se puede ver en el Data Explorer.
+| | Con el `.env` enviado (paso 2) | Sin `.env` |
+|---|---|---|
+| Base de datos | **MongoDB Atlas** (en la nube) | MongoDB simulada en memoria (mongomock) |
+| Datos de prueba | Ya cargados en Atlas | Se cargan solos al arrancar (1 a 2 min la primera vez) |
+| ¿Se guardan los cambios? | **Sí**: cada venta, reembolso o cambio de precio queda en Atlas y se ve en el Data Explorer | No: se borran al apagar el servidor |
+| Indicador en la barra superior del ERP | «MongoDB Atlas conectado» | «Modo demostración (memoria)» |
 
-### Opción B · Con MongoDB local
+Con MongoDB instalado en la computadora también se puede usar una base local: crea un `.env` con `MONGO_URI=mongodb://localhost:27017` y carga los datos con `python manage.py seed`.
 
-Con **MongoDB Community Server** corriendo en `localhost:27017`:
+Sin el instalador, los comandos equivalentes son:
 
 ```powershell
-cd erp_academico\ticketdrams
+cd ticketdrams
 py -m venv .venv
 .\.venv\Scripts\activate
 pip install -r requirements.txt
-"MONGO_URI=mongodb://localhost:27017" | Out-File -Encoding ascii .env
-python manage.py seed          # carga los datos de prueba en MongoDB (1 a 2 minutos)
 python manage.py runserver
 ```
-
-### Opción C · Sin base de datos instalada (modo demostración)
-
-Si no hay archivo `.env`, la aplicación **abre igual**: usa una base MongoDB simulada en memoria (mongomock) con los mismos datos de prueba, que se cargan solos al arrancar (1 a 2 minutos la primera vez). Sirve para revisar los flujos, pero **los datos se borran al apagar el servidor**: la persistencia real se demuestra con las opciones A o B.
-
-Basta con hacer doble clic en `ticketdrams/instalar.bat` sin copiar ningún `.env`.
 
 | Quién | Dónde | Usuario | Contraseña |
 |---|---|---|---|
@@ -338,7 +338,9 @@ Están configuradas en `REGLAS` de [config/settings.py](ticketdrams/config/setti
 ## 10. Estructura del proyecto
 
 ```
-ticketdrams/
+docs/                BPMN, modelo de datos, gestión del equipo y capturas
+ticketdrams/         código de la aplicación (Django)
+├── instalar.bat     instala y abre la aplicación con doble clic
 ├── config/          settings (reglas del negocio, cuenta recaudadora, correo) y urls
 ├── core/            MongoDB, roles, libro de transacciones, imágenes, correos, seed
 ├── eventos/         eventos, localidades, aforo y precios
@@ -351,7 +353,7 @@ ticketdrams/
 ├── static/          estilos, JS y librerías locales (Chart.js, iconos, Inter)
 ├── segno/           librería de QR incluida (licencia BSD)
 ├── tests/           pruebas automáticas del flujo
-└── docs/            BPMN, modelo de datos y capturas
+└── docs/            plan y resultados de pruebas (pruebas.md)
 ```
 
 ---
