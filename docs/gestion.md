@@ -15,28 +15,20 @@
 | Fase | Entregable | Responsable | Fecha |
 |---|---|---|---|
 | Propuesta | Propuesta del proyecto TicketDrams S.A. | Todo el equipo | 27/10/2026 |
-| Análisis | Problema, usuarios, módulos e indicadores (README §1–§3) | Ángel | _(fecha)_ |
-| Diseño | BPMN y modelo de datos (`docs/`) | Ángel y Williams | _(fecha)_ |
-| Desarrollo | Aplicación en Django + MongoDB | Williams | _(fecha)_ |
-| Pruebas | Plan y resultados de pruebas (`docs/pruebas.md`) | Said | _(fecha)_ |
-| Integración | Revisión y merge de los Pull Requests | Ángel y Said | _(fecha)_ |
+| Análisis | Problema, usuarios, módulos e indicadores (README §1–§3) | Ángel | 12/11/2026 |
+| Diseño | BPMN y modelo de datos (`docs/`) | Ángel y Williams | 09/12/2026 |
+| Desarrollo | Aplicación en Django + MongoDB | Williams | 05/12/2026 – 09/12/2026 |
+| Pruebas | Plan y resultados de pruebas (`docs/pruebas.md`) | Said | 05/12/2026 |
+| Integración | Revisión y merge de los Pull Requests | Ángel y Said | 09/12/2026 – 10/12/2026 |
 | Entrega | Repositorio en GitHub y documento Word | Todo el equipo | 11/12/2026 |
-| Sustentación | Demostración en vivo | Todo el equipo | _(fecha)_ |
 
 ## 3. Cómo nos coordinamos
 
-- **Comunicación:** grupo de WhatsApp del equipo _(agrega lo que usaron: reuniones presenciales, Meet, etc.)_.
+- **Comunicación:** grupo de WhatsApp del equipo
 - **Control de versiones:** GitHub. Cada cambio se hace en una rama y se propone con un Pull Request.
 - **Flujo de revisión:** el desarrollador o el autor abre el Pull Request → control de calidad lo prueba y lo aprueba → el administrador lo integra a `main`.
 
-## 4. Reuniones y decisiones
-
-| Fecha | Tema | Decisión |
-|---|---|---|
-| _(fecha)_ | _(por ejemplo: elección de MongoDB)_ | _(por ejemplo: usar MongoDB para obtener los 10 puntos de persistencia)_ |
-| _(fecha)_ | _(por ejemplo: política de devoluciones)_ | _(por ejemplo: solo dentro de 24 horas o si el evento se cancela)_ |
-
-## 5. Cómo leer el BPMN
+## 4. Cómo leer el BPMN
 
 - **Cliente:** elige el evento y sus asientos, inicia sesión y paga. Si no cumple las reglas (sin cupo o más de 6 entradas), ve el motivo y la compra no se hace.
 - **Sistema:** valida las reglas, autoriza la tarjeta y, si el pago se aprueba, descuenta los cupos, emite los tickets con QR, registra la transacción VENTA y envía el correo. Si la tarjeta se rechaza, el intento queda en el libro de transacciones y el cliente puede reintentar.
