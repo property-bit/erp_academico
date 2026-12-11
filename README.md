@@ -13,7 +13,7 @@ ERP web construido con **Django 5.2** y **MongoDB** para **TicketDrams S.A.**, u
 | Said Ñacata | Control de calidad |
 | Ángel Yaguache | Administrador del proyecto |
 
-> **▶ Cómo ejecutarlo:** descarga el repositorio (**Code → Download ZIP**), abre la carpeta `ticketdrams` y haz **doble clic en `instalar.bat`**. Se abre en http://127.0.0.1:8000 · administrador `admin` / `admin123` · cliente `cliente@ticketdrams.ec` / `cliente123`. Para usar nuestra base **MongoDB Atlas**, copia antes en esa carpeta el archivo `.env` enviado por el aula virtual. Detalles en la [§6 Instalación](#6-instalación-y-ejecución).
+> **▶ Cómo ejecutarlo:** descarga el repositorio (**Code → Download ZIP**), abre la carpeta `ticketdrams` y haz **doble clic en `instalar.bat`**. Se abre en http://127.0.0.1:8000 · administrador `admin` / `admin123` · cliente `cliente@ticketdrams.ec` / `cliente123`. El archivo `.env` ya viene incluido, así que se conecta solo a nuestra base **MongoDB Atlas**. Detalles en la [§6 Instalación](#6-instalación-y-ejecución).
 
 ---
 
@@ -223,13 +223,14 @@ Requisito: **Python 3.10 o superior** (recomendado 3.12). No hace falta instalar
 ### Pasos (Windows)
 
 1. Descarga el repositorio: botón verde **Code → Download ZIP** y descomprímelo.
-2. **Solo para usar nuestra base MongoDB Atlas:** copia el archivo **`.env`** que enviamos al docente por el aula virtual dentro de la carpeta `ticketdrams`, junto a `manage.py`. (No está en GitHub porque contiene la contraseña.)
-3. Abre la carpeta `ticketdrams` y haz **doble clic en `instalar.bat`**. La primera vez crea el entorno, instala las dependencias y abre http://127.0.0.1:8000.
-4. Ingresa con las cuentas de la tabla de abajo.
+2. Abre la carpeta `ticketdrams` y haz **doble clic en `instalar.bat`**. La primera vez crea el entorno, instala las dependencias y abre http://127.0.0.1:8000.
+3. Ingresa con las cuentas de la tabla de abajo.
 
-**¿Con o sin el archivo `.env`?**
+El archivo **`.env`** ya viene incluido en la carpeta `ticketdrams`, junto a `manage.py`, y conecta la aplicación a nuestra base **MongoDB Atlas**. No hay que copiar ni configurar nada.
 
-| | Con el `.env` enviado (paso 2) | Sin `.env` |
+**¿Qué cambia con el archivo `.env`?**
+
+| | Con el `.env` incluido (normal) | Si se borra el `.env` |
 |---|---|---|
 | Base de datos | **MongoDB Atlas** (en la nube) | MongoDB simulada en memoria (mongomock) |
 | Datos de prueba | Ya cargados en Atlas | Se cargan solos al arrancar (1 a 2 min la primera vez) |
